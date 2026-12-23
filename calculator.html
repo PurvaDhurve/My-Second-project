@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .calculator {
+            background: white;
+            padding: 25px;
+            max-width: 320px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 22px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h1>My Calculator</h1>
+
+    <input type="number" id="num1"
+           placeholder="Enter first number">
+
+    <input type="number" id="num2"
+           placeholder="Enter second number">
+
+    <br>
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">×</button>
+    <button onclick="calculate('/')">÷</button>
+
+    <h2 id="result">Result: 0</h2>
+
+</div>
+
+<script>
+    function calculate(operator) {
+
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+
+        let answer;
+
+        if (operator === '+') {
+            answer = a + b;
+        }
+        else if (operator === '-') {
+            answer = a - b;
+        }
+        else if (operator === '*') {
+            answer = a * b;
+        }
+        else if (operator === '/') {
+            if (b === 0) {
+                document.getElementById("result").innerText =
+                    "Cannot divide by zero";
+                return;
+            }
+            answer = a / b;
+        }
+
+        document.getElementById("result").innerText =
+            "Result: " + answer;
+    }
+</script>
+
+</body>
+</html>
